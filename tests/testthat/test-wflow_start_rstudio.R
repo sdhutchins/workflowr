@@ -83,6 +83,9 @@ test_that("wflow_start_rstudio passes the renv option to wflow_start", {
   )
 
   expect_true(observed$renv)
+
+  observed <- wflow_start_rstudio(directory = tempfile(), git = FALSE)
+  expect_false(observed$renv)
 })
 
 test_that("wflow_start_rstudio does not overwrite files by default", {
