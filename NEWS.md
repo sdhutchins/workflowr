@@ -4,6 +4,9 @@ This patch release includes improvements to the documentation and tests.
 
 ## User-facing changes
 
+* Add opt-in renv initialization to `wflow_start()` and report whether renv
+  projects are synchronized or out of sync in the reproducibility report (#128)
+
 * Update GitLab Pages to build from "main" branch by default (implemented by
 @eweine in #294)
 
