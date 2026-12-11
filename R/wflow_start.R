@@ -381,6 +381,7 @@ body(wflow_start_) <- quote({
   # Initialize renv before the initial Git commit so that the lockfile and
   # activation files describe the project from its first version.
   if (renv && !dry_run) {
+    message("Initializing renv in ", directory)
     renv_files <- tryCatch(
       initialize_renv(directory),
       error = function(e) {
