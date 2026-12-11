@@ -436,6 +436,11 @@ body(wflow_start_) <- quote({
     }
   }
 
+  # Keep the current library available until Git setup is complete.
+  if (renv && change_wd && !dry_run) {
+    renv::load(project = directory)
+  }
+
   # Prepare output -------------------------------------------------------------
 
   o <- list(directory = directory,
