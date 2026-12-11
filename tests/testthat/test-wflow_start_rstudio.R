@@ -72,6 +72,7 @@ test_that("wflow_start_rstudio passes the renv option to wflow_start", {
 
   testthat::local_mocked_bindings(
     wflow_start = function(...) list(...),
+    check_git_config = function(...) stop("Unexpected Git configuration check"),
     .package = "workflowr"
   )
 
